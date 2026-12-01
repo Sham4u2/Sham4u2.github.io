@@ -267,6 +267,8 @@
     .project .kind{grid-column:2; justify-self:start}
     .contact-box{padding:26px 20px}
     .nav-links a{padding:10px 8px; font-size:.84rem}
+    .nav-links{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; min-width:0}
+    .nav-links::-webkit-scrollbar{display:none}
     section{padding:44px 0 4px}
     .hero{padding-top:38px}
     .lab-stats{grid-template-columns:repeat(2,1fr)}
@@ -289,28 +291,30 @@
 /* ===== Colour themes: visitor picks the accent, light/dark stays separate ===== */
 :root{
   --acc:#0c6b5a; --acc-soft:#e0f0eb; --acc-play:#6c5ce7; --acc-play-soft:#efedfd;
+  --acc-bg:#fbfdfc; --acc-bg-soft:#eef6f2; --acc-surface:#ffffff;
 }
-:root[data-accent="violet"]{ --acc:#6c5ce7; --acc-soft:#efedfd; --acc-play:#e84393; --acc-play-soft:#fdeef5; }
-:root[data-accent="blue"]{ --acc:#2563eb; --acc-soft:#e3edfd; --acc-play:#06b6d4; --acc-play-soft:#e0f7fa; }
-:root[data-accent="amber"]{ --acc:#b45309; --acc-soft:#fdf0dc; --acc-play:#0d9488; --acc-play-soft:#e0f2f1; }
-:root[data-accent="rose"]{ --acc:#db2777; --acc-soft:#fde8ef; --acc-play:#7c3aed; --acc-play-soft:#f1eafe; }
-:root[data-accent="teal"]{ --acc:#0f766e; --acc-soft:#e0f2f1; --acc-play:#d97706; --acc-play-soft:#fdf0dc; }
+:root[data-accent="violet"]{ --acc:#6c5ce7; --acc-soft:#efedfd; --acc-play:#e84393; --acc-play-soft:#fdeef5; --acc-bg:#faf9ff; --acc-bg-soft:#efedfd; --acc-surface:#ffffff; }
+:root[data-accent="blue"]{ --acc:#2563eb; --acc-soft:#e3edfd; --acc-play:#06b6d4; --acc-play-soft:#e0f7fa; --acc-bg:#f7faff; --acc-bg-soft:#e9f1fd; --acc-surface:#ffffff; }
+:root[data-accent="amber"]{ --acc:#b45309; --acc-soft:#fdf0dc; --acc-play:#0d9488; --acc-play-soft:#e0f2f1; --acc-bg:#fffdf7; --acc-bg-soft:#fdf3e3; --acc-surface:#ffffff; }
+:root[data-accent="rose"]{ --acc:#db2777; --acc-soft:#fde8ef; --acc-play:#7c3aed; --acc-play-soft:#f1eafe; --acc-bg:#fff9fb; --acc-bg-soft:#fcebf2; --acc-surface:#ffffff; }
+:root[data-accent="teal"]{ --acc:#0f766e; --acc-soft:#e0f2f1; --acc-play:#d97706; --acc-play-soft:#fdf0dc; --acc-bg:#f7fcfb; --acc-bg-soft:#e6f4f2; --acc-surface:#ffffff; }
 @media (prefers-color-scheme: dark){
-  :root{ --acc:#35c2a5; --acc-soft:#17352d; --acc-play:#a794ff; --acc-play-soft:#241d4d; }
-  :root[data-accent="violet"]{ --acc:#a794ff; --acc-soft:#241d4d; --acc-play:#ff7ab8; --acc-play-soft:#3d1530; }
-  :root[data-accent="blue"]{ --acc:#7aa5ff; --acc-soft:#1a2547; --acc-play:#22d3ee; --acc-play-soft:#0f2f3d; }
-  :root[data-accent="amber"]{ --acc:#e8a34a; --acc-soft:#2e2412; --acc-play:#2dd4bf; --acc-play-soft:#123332; }
-  :root[data-accent="rose"]{ --acc:#ff7aa2; --acc-soft:#3a1d2c; --acc-play:#b79bff; --acc-play-soft:#2a1d4d; }
-  :root[data-accent="teal"]{ --acc:#2dd4bf; --acc-soft:#123332; --acc-play:#fbbf24; --acc-play-soft:#2e2412; }
+  :root{ --acc:#35c2a5; --acc-soft:#17352d; --acc-play:#a794ff; --acc-play-soft:#241d4d; --acc-bg:#0e1512; --acc-bg-soft:#111c17; --acc-surface:#15211c; }
+  :root[data-accent="violet"]{ --acc:#a794ff; --acc-soft:#241d4d; --acc-play:#ff7ab8; --acc-play-soft:#3d1530; --acc-bg:#14101f; --acc-bg-soft:#1a1428; --acc-surface:#1d1730; }
+  :root[data-accent="blue"]{ --acc:#7aa5ff; --acc-soft:#1a2547; --acc-play:#22d3ee; --acc-play-soft:#0f2f3d; --acc-bg:#0d1420; --acc-bg-soft:#111a2b; --acc-surface:#151f33; }
+  :root[data-accent="amber"]{ --acc:#e8a34a; --acc-soft:#2e2412; --acc-play:#2dd4bf; --acc-play-soft:#123332; --acc-bg:#151009; --acc-bg-soft:#1d1710; --acc-surface:#241b0f; }
+  :root[data-accent="rose"]{ --acc:#ff7aa2; --acc-soft:#3a1d2c; --acc-play:#b79bff; --acc-play-soft:#2a1d4d; --acc-bg:#160f14; --acc-bg-soft:#1f141b; --acc-surface:#271824; }
+  :root[data-accent="teal"]{ --acc:#2dd4bf; --acc-soft:#123332; --acc-play:#fbbf24; --acc-play-soft:#2e2412; --acc-bg:#0c1514; --acc-bg-soft:#101e1c; --acc-surface:#142624; }
 }
-:root[data-theme="dark"]{ --acc:#35c2a5; --acc-soft:#17352d; --acc-play:#a794ff; --acc-play-soft:#241d4d; }
-:root[data-theme="dark"][data-accent="violet"]{ --acc:#a794ff; --acc-soft:#241d4d; --acc-play:#ff7ab8; --acc-play-soft:#3d1530; }
-:root[data-theme="dark"][data-accent="blue"]{ --acc:#7aa5ff; --acc-soft:#1a2547; --acc-play:#22d3ee; --acc-play-soft:#0f2f3d; }
-:root[data-theme="dark"][data-accent="amber"]{ --acc:#e8a34a; --acc-soft:#2e2412; --acc-play:#2dd4bf; --acc-play-soft:#123332; }
-:root[data-theme="dark"][data-accent="rose"]{ --acc:#ff7aa2; --acc-soft:#3a1d2c; --acc-play:#b79bff; --acc-play-soft:#2a1d4d; }
-:root[data-theme="dark"][data-accent="teal"]{ --acc:#2dd4bf; --acc-soft:#123332; --acc-play:#fbbf24; --acc-play-soft:#2e2412; }
+:root[data-theme="dark"]{ --acc:#35c2a5; --acc-soft:#17352d; --acc-play:#a794ff; --acc-play-soft:#241d4d; --acc-bg:#0e1512; --acc-bg-soft:#111c17; --acc-surface:#15211c; }
+:root[data-theme="dark"][data-accent="violet"]{ --acc:#a794ff; --acc-soft:#241d4d; --acc-play:#ff7ab8; --acc-play-soft:#3d1530; --acc-bg:#14101f; --acc-bg-soft:#1a1428; --acc-surface:#1d1730; }
+:root[data-theme="dark"][data-accent="blue"]{ --acc:#7aa5ff; --acc-soft:#1a2547; --acc-play:#22d3ee; --acc-play-soft:#0f2f3d; --acc-bg:#0d1420; --acc-bg-soft:#111a2b; --acc-surface:#151f33; }
+:root[data-theme="dark"][data-accent="amber"]{ --acc:#e8a34a; --acc-soft:#2e2412; --acc-play:#2dd4bf; --acc-play-soft:#123332; --acc-bg:#151009; --acc-bg-soft:#1d1710; --acc-surface:#241b0f; }
+:root[data-theme="dark"][data-accent="rose"]{ --acc:#ff7aa2; --acc-soft:#3a1d2c; --acc-play:#b79bff; --acc-play-soft:#2a1d4d; --acc-bg:#160f14; --acc-bg-soft:#1f141b; --acc-surface:#271824; }
+:root[data-theme="dark"][data-accent="teal"]{ --acc:#2dd4bf; --acc-soft:#123332; --acc-play:#fbbf24; --acc-play-soft:#2e2412; --acc-bg:#0c1514; --acc-bg-soft:#101e1c; --acc-surface:#142624; }
 :root, :root[data-theme="light"], :root[data-theme="dark"]{
   --accent:var(--acc); --accent-soft:var(--acc-soft); --play:var(--acc-play); --play-soft:var(--acc-play-soft);
+  --bg:var(--acc-bg); --bg-soft:var(--acc-bg-soft); --surface:var(--acc-surface);
 }
 
 /* colour picker in the nav */
@@ -325,6 +329,7 @@
 .colour-menu button i{width:16px; height:16px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .colour-menu button[aria-checked="true"]{background:var(--accent-soft); color:var(--accent)}
 .colour-menu button[aria-checked="true"]::after{content:"✓"; margin-left:auto}
+html,body{overflow-x:clip}
 
 /* scroll progress bar */
 #scrollbar{position:fixed; top:0; left:0; height:4px; width:0; z-index:40; background:linear-gradient(90deg,var(--accent),var(--play),var(--amber))}
@@ -461,6 +466,9 @@ td.cell-fixed{animation:cell-flash 1s ease}
   .spot-badge{display:none}
   .timeline{grid-template-columns:1fr}
 }
+@media (max-width:480px){
+  .lab-step.current .tap-hint{display:none}
+}
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1 !important; transform:none !important}
   .float-chip, .status i, .now-badge i, .caret{animation:none !important}
@@ -509,7 +517,7 @@ td.cell-fixed{animation:cell-flash 1s ease}
     <div>
       <span class="status"><i aria-hidden="true"></i> Working at Wipro · Open to data opportunities</span>
       <h1>Shaik <span class="serif">Shamiulla</span></h1>
-      <p class="headline">Associate Analyst @ Wipro <span>|</span> Aspiring Data Engineer <span>|</span> <span class="type-wrap"><span id="typeTarget">Python • Excel • Data Cleaning &amp; EDA</span><span class="caret" aria-hidden="true"></span></span></p>
+      <p class="headline">Associate Analyst @ Wipro <span>|</span> Aspiring Data Engineer <span>|</span> <span class="type-wrap"><span id="typeTarget">Python</span><span class="caret" aria-hidden="true"></span></span></p>
       <p class="hero-sub">B.Tech ECE graduate from Chaitanya Bharathi Institute of Technology, Proddatur, now working as an Associate Analyst at Wipro, Hyderabad, with a focus on Data Engineering — and a Future Skills Expert training students in Python and Machine Learning.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/shamiulla4u" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
