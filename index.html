@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Shaik Shamiulla — Aspiring Data Engineer | Data Science Intern | Python • Excel • Data Cleaning & EDA. Open to fresher Data Analyst, Data Engineer and Data Scientist roles across India and remote. Try the interactive Data Lab, live project demos and Ask Me chat." />
+<meta name="description" content="Shaik Shamiulla — Aspiring Data Engineer | Data Science Intern | Python • Excel • Data Cleaning & EDA. Open to data opportunities across India and remote. Try the interactive Data Lab, live project demos and Ask Me chat." />
 <link rel="icon" href="data:," />
 <title>Shaik Shamiulla — Aspiring Data Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -279,11 +279,203 @@
     .bar-row{grid-template-columns:64px 1fr 80px}
   }
 </style>
+<style>
+
+/* ===== Redesign: interactive & playful (additive overrides) ===== */
+:root{ --play:#6c5ce7; --play-soft:#efedfd; }
+:root[data-theme="dark"]{ --play:#a794ff; --play-soft:#241d4d; }
+@media (prefers-color-scheme: dark){ :root{ --play:#a794ff; --play-soft:#241d4d; } }
+
+/* ===== Colour themes: visitor picks the accent, light/dark stays separate ===== */
+:root{
+  --acc:#0c6b5a; --acc-soft:#e0f0eb; --acc-play:#6c5ce7; --acc-play-soft:#efedfd;
+}
+:root[data-accent="violet"]{ --acc:#6c5ce7; --acc-soft:#efedfd; --acc-play:#e84393; --acc-play-soft:#fdeef5; }
+:root[data-accent="blue"]{ --acc:#2563eb; --acc-soft:#e3edfd; --acc-play:#06b6d4; --acc-play-soft:#e0f7fa; }
+:root[data-accent="amber"]{ --acc:#b45309; --acc-soft:#fdf0dc; --acc-play:#0d9488; --acc-play-soft:#e0f2f1; }
+:root[data-accent="rose"]{ --acc:#db2777; --acc-soft:#fde8ef; --acc-play:#7c3aed; --acc-play-soft:#f1eafe; }
+:root[data-accent="teal"]{ --acc:#0f766e; --acc-soft:#e0f2f1; --acc-play:#d97706; --acc-play-soft:#fdf0dc; }
+@media (prefers-color-scheme: dark){
+  :root{ --acc:#35c2a5; --acc-soft:#17352d; --acc-play:#a794ff; --acc-play-soft:#241d4d; }
+  :root[data-accent="violet"]{ --acc:#a794ff; --acc-soft:#241d4d; --acc-play:#ff7ab8; --acc-play-soft:#3d1530; }
+  :root[data-accent="blue"]{ --acc:#7aa5ff; --acc-soft:#1a2547; --acc-play:#22d3ee; --acc-play-soft:#0f2f3d; }
+  :root[data-accent="amber"]{ --acc:#e8a34a; --acc-soft:#2e2412; --acc-play:#2dd4bf; --acc-play-soft:#123332; }
+  :root[data-accent="rose"]{ --acc:#ff7aa2; --acc-soft:#3a1d2c; --acc-play:#b79bff; --acc-play-soft:#2a1d4d; }
+  :root[data-accent="teal"]{ --acc:#2dd4bf; --acc-soft:#123332; --acc-play:#fbbf24; --acc-play-soft:#2e2412; }
+}
+:root[data-theme="dark"]{ --acc:#35c2a5; --acc-soft:#17352d; --acc-play:#a794ff; --acc-play-soft:#241d4d; }
+:root[data-theme="dark"][data-accent="violet"]{ --acc:#a794ff; --acc-soft:#241d4d; --acc-play:#ff7ab8; --acc-play-soft:#3d1530; }
+:root[data-theme="dark"][data-accent="blue"]{ --acc:#7aa5ff; --acc-soft:#1a2547; --acc-play:#22d3ee; --acc-play-soft:#0f2f3d; }
+:root[data-theme="dark"][data-accent="amber"]{ --acc:#e8a34a; --acc-soft:#2e2412; --acc-play:#2dd4bf; --acc-play-soft:#123332; }
+:root[data-theme="dark"][data-accent="rose"]{ --acc:#ff7aa2; --acc-soft:#3a1d2c; --acc-play:#b79bff; --acc-play-soft:#2a1d4d; }
+:root[data-theme="dark"][data-accent="teal"]{ --acc:#2dd4bf; --acc-soft:#123332; --acc-play:#fbbf24; --acc-play-soft:#2e2412; }
+:root, :root[data-theme="light"], :root[data-theme="dark"]{
+  --accent:var(--acc); --accent-soft:var(--acc-soft); --play:var(--acc-play); --play-soft:var(--acc-play-soft);
+}
+
+/* colour picker in the nav */
+.nav-actions{display:flex; gap:8px; align-items:center; flex:none}
+.colour-wrap{position:relative}
+.colour-dots{display:inline-flex; gap:3px; vertical-align:-2px; margin-right:2px}
+.colour-dots i{width:10px; height:10px; border-radius:50%; display:block}
+.colour-menu{display:none; position:absolute; right:0; top:calc(100% + 8px); background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:8px; min-width:170px; z-index:30}
+.colour-menu.open{display:block}
+.colour-menu button{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:0; font:inherit; font-size:.9rem; font-weight:600; color:var(--ink); padding:9px 10px; border-radius:9px; cursor:pointer; min-height:40px}
+.colour-menu button:hover{background:var(--chip)}
+.colour-menu button i{width:16px; height:16px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.colour-menu button[aria-checked="true"]{background:var(--accent-soft); color:var(--accent)}
+.colour-menu button[aria-checked="true"]::after{content:"✓"; margin-left:auto}
+
+/* scroll progress bar */
+#scrollbar{position:fixed; top:0; left:0; height:4px; width:0; z-index:40; background:linear-gradient(90deg,var(--accent),var(--play),var(--amber))}
+
+/* brand wordmark */
+.brand{font-weight:800; font-size:1.1rem; color:var(--ink); text-decoration:none; letter-spacing:-.02em; flex:none}
+.brand span{color:var(--accent)}
+
+/* hero motion */
+.status i{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent)}55%{box-shadow:0 0 0 7px transparent}}
+h1 .serif{background:linear-gradient(92deg,var(--accent),var(--play)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.type-wrap{white-space:nowrap}
+.caret{display:inline-block; width:3px; height:1.05em; background:var(--accent); margin-left:3px; vertical-align:-.14em; animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.float-chip{position:absolute; z-index:2; font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; color:var(--accent); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 12px; box-shadow:var(--shadow); animation:floaty 6s ease-in-out infinite; pointer-events:none}
+.float-chip:nth-of-type(2){animation-delay:-2s}
+.float-chip:nth-of-type(3){animation-delay:-4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.hero-card{position:relative; transition:transform .18s ease-out, box-shadow .25s ease}
+.try-strip a, .btn{transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease}
+.try-strip a:hover{transform:translateY(-3px) rotate(-.6deg); box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary:hover{box-shadow:0 10px 22px color-mix(in srgb, var(--accent) 40%, transparent)}
+
+/* scroll reveal */
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1; transform:none; transition:opacity .7s ease, transform .18s ease-out, box-shadow .25s ease}
+
+/* section headers */
+.sec-head{align-items:center}
+.sec-num{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--accent-soft); color:var(--accent); flex:none}
+.spot-badge{margin-left:auto; font-size:.78rem; font-weight:700; color:#fff; background:linear-gradient(90deg,var(--accent),var(--play)); border-radius:999px; padding:6px 13px; white-space:nowrap}
+
+/* panels as stars */
+.panel{position:relative}
+.spotlight .panel{border:2px solid transparent; background:linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(120deg,var(--accent),var(--play),var(--amber)) border-box; box-shadow:0 22px 48px rgba(19,32,27,.14)}
+
+/* skills */
+.skill-group{transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.skill-group:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--accent)}
+.pill{cursor:pointer; transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease; user-select:none}
+.pill:hover{transform:translateY(-2px) scale(1.04)}
+.pill:active{transform:scale(.96)}
+.pill.picked{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.skills-meter{color:var(--ink-3); font-size:.9rem; margin:0 0 18px}
+.skills-meter b{color:var(--accent)}
+#skillsCount{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent); font-size:1.05rem}
+.filter-btn{transition:transform .18s ease, background .18s ease}
+.filter-btn:hover{transform:translateY(-2px)}
+
+/* experience cards */
+.timeline{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; border-top:none}
+.job{display:block; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; position:relative; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.job:hover{transform:translateY(-5px); box-shadow:var(--shadow)}
+.job .when{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:5px 12px; margin-bottom:12px}
+.job h3{margin:0}
+.job.featured{border:2px solid transparent; background:linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(120deg,var(--accent),var(--play)) border-box}
+.now-badge{position:absolute; top:-13px; right:18px; display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:6px 12px; box-shadow:var(--shadow)}
+.now-badge i{width:7px; height:7px; border-radius:50%; background:#fff; animation:pulse 1.8s infinite}
+
+/* projects bento */
+.projects{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; border-top:none}
+.project{display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:24px; position:relative; overflow:hidden; transition:transform .2s ease-out, box-shadow .25s ease}
+.project:hover{transform:translateY(-5px) rotate(-.4deg); box-shadow:var(--shadow)}
+.project .idx{position:absolute; top:2px; right:16px; font-size:3.2rem; opacity:.1; line-height:1}
+.project h3{margin:0 0 8px; padding-right:44px}
+.project p{flex:1}
+.project .kind{align-self:flex-start; margin-top:14px}
+.project:nth-child(1){grid-column:span 2}
+.project:nth-child(6){grid-column:span 2}
+.project.cta{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.project.cta h3 a{color:var(--bg)}
+.project.cta p{color:var(--bg); opacity:.75}
+.project.cta .kind{background:var(--accent); color:#fff}
+
+/* demos + lab micro-interactions */
+.demo-tab{transition:transform .18s ease, background .18s ease, color .18s ease}
+.demo-tab:hover{transform:translateY(-2px)}
+.demo-tab[aria-pressed="true"]{transform:translateY(-2px); box-shadow:var(--shadow)}
+.bar-fill{transition:width .8s cubic-bezier(.2,.7,.3,1)}
+.genre-chip{transition:transform .18s ease, background .18s ease}
+.genre-chip:hover{transform:translateY(-2px) scale(1.03)}
+.quiz-opt{transition:transform .15s ease, background .15s ease, border-color .15s ease}
+.quiz-opt:hover:not(:disabled){transform:translateY(-2px)}
+.lab-step{transition:transform .18s ease, border-color .18s ease, background .18s ease}
+.lab-step:hover:not(:disabled){transform:translateX(4px)}
+/* Data Lab: make the next step impossible to miss */
+.lab-step.current{border-color:var(--accent); border-width:2px; animation:lab-pulse 1.6s ease-in-out infinite}
+@keyframes lab-pulse{0%,100%{box-shadow:0 0 0 4px var(--accent-soft)} 50%{box-shadow:0 0 0 9px var(--accent-soft)}}
+.lab-step .tap-hint{display:none; margin-left:auto; align-self:center; flex:none; font-size:.8rem; font-weight:700; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:6px 12px; white-space:nowrap}
+.lab-step.current .tap-hint{display:inline-block}
+.lab-step-label{font-weight:700; font-size:.95rem; margin:0 0 12px; color:var(--ink-2)}
+.lab-step-label b{color:var(--accent)}
+.lab-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.lab-table-wrap .lab-table{min-width:520px}
+td.cell-fixed{animation:cell-flash 1s ease}
+@keyframes cell-flash{from{background:#bfe8d8} to{background:var(--good-soft)}}
+.lab-done.show{animation:lab-pop .45s cubic-bezier(.2,.7,.3,1.2)}
+@keyframes lab-pop{from{opacity:0; transform:translateY(10px) scale(.98)} to{opacity:1; transform:none}}
+
+/* ask me */
+.chat-chip{transition:transform .18s ease, background .18s ease, color .18s ease}
+.chat-chip:hover{transform:translateY(-2px) scale(1.03)}
+.msg{animation:msg-in .3s ease}
+@keyframes msg-in{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+/* contact + education */
+.contact-item{transition:transform .2s ease, border-color .2s ease}
+.contact-item:hover{transform:translateY(-3px)}
+.edu-card{transition:transform .25s ease, box-shadow .25s ease}
+.edu-card:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+.open-roles span{transition:transform .18s ease}
+.open-roles span:hover{transform:translateY(-2px) rotate(-1deg)}
+
+/* confetti */
+.confetti{position:absolute; top:-16px; width:9px; height:14px; border-radius:2px; z-index:5; pointer-events:none; animation:confetti-fall 1.5s cubic-bezier(.2,.6,.6,1) forwards}
+@keyframes confetti-fall{to{transform:translateY(340px) rotate(720deg); opacity:0}}
+
+/* back to top */
+#backTop{position:fixed; right:20px; bottom:20px; z-index:45; width:48px; height:48px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:1.2rem; font-weight:700; cursor:pointer; box-shadow:var(--shadow); opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .25s ease, transform .25s ease}
+#backTop.show{opacity:1; pointer-events:auto; transform:none}
+#backTop:hover{border-color:var(--accent); color:var(--accent)}
+
+/* responsive */
+@media (max-width:900px){
+  .float-chip{display:none}
+  .projects{grid-template-columns:1fr 1fr}
+  .project:nth-child(1), .project:nth-child(6){grid-column:span 2}
+}
+@media (max-width:820px){
+  .projects{grid-template-columns:1fr}
+  .project:nth-child(1), .project:nth-child(6){grid-column:span 1}
+  .spot-badge{display:none}
+  .timeline{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1 !important; transform:none !important}
+  .float-chip, .status i, .now-badge i, .caret{animation:none !important}
+  .lab-step.current, td.cell-fixed, .lab-done.show{animation:none !important}
+  #scrollbar{display:none}
+}
+
+</style>
 </head>
-<body>
+<body id="top">
+<div id="scrollbar" aria-hidden="true"></div>
 
 <nav aria-label="Portfolio sections">
   <div class="wrap nav-in">
+    <a class="brand" href="#top">SS<span>.</span></a>
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -294,7 +486,20 @@
       <a href="#ask">Ask Me</a>
       <a href="#contact">Contact</a>
     </div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">◐ Theme</button>
+    <div class="nav-actions">
+      <div class="colour-wrap">
+        <button class="theme-btn" id="colourBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose a colour theme"><span class="colour-dots" aria-hidden="true"><i style="background:#0c6b5a"></i><i style="background:#6c5ce7"></i><i style="background:#2563eb"></i></span> Colours</button>
+        <div class="colour-menu" id="colourMenu" role="menu" aria-label="Colour themes">
+          <button type="button" data-accent="green" role="menuitemradio" aria-checked="true"><i style="background:#0c6b5a"></i>Green</button>
+          <button type="button" data-accent="violet" role="menuitemradio" aria-checked="false"><i style="background:#6c5ce7"></i>Violet</button>
+          <button type="button" data-accent="blue" role="menuitemradio" aria-checked="false"><i style="background:#2563eb"></i>Blue</button>
+          <button type="button" data-accent="amber" role="menuitemradio" aria-checked="false"><i style="background:#b45309"></i>Amber</button>
+          <button type="button" data-accent="rose" role="menuitemradio" aria-checked="false"><i style="background:#db2777"></i>Rose</button>
+          <button type="button" data-accent="teal" role="menuitemradio" aria-checked="false"><i style="background:#0f766e"></i>Teal</button>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">◐ Theme</button>
+    </div>
   </div>
 </nav>
 
@@ -302,10 +507,10 @@
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
-      <span class="status"><i aria-hidden="true"></i> Fresher · Open to roles across India &amp; Remote</span>
+      <span class="status"><i aria-hidden="true"></i> Working at Wipro · Open to data opportunities</span>
       <h1>Shaik <span class="serif">Shamiulla</span></h1>
-      <p class="headline">Aspiring Data Engineer <span>|</span> Data Science Intern <span>|</span> Python • Excel • Data Cleaning &amp; EDA</p>
-      <p class="hero-sub">B.Tech ECE graduate from Chaitanya Bharathi Institute of Technology, Proddatur, aiming for my first Data / AI role with a focus on Data Engineering — now an Associate Analyst at Wipro, Hyderabad, and a Future Skills Expert training students in Python and Machine Learning.</p>
+      <p class="headline">Associate Analyst @ Wipro <span>|</span> Aspiring Data Engineer <span>|</span> <span class="type-wrap"><span id="typeTarget">Python • Excel • Data Cleaning &amp; EDA</span><span class="caret" aria-hidden="true"></span></span></p>
+      <p class="hero-sub">B.Tech ECE graduate from Chaitanya Bharathi Institute of Technology, Proddatur, now working as an Associate Analyst at Wipro, Hyderabad, with a focus on Data Engineering — and a Future Skills Expert training students in Python and Machine Learning.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/shamiulla4u" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
         <a class="btn btn-play" href="#lab">Try the Data Lab ↓</a>
@@ -318,12 +523,15 @@
       </div>
     </div>
     <aside class="hero-card" aria-label="At a glance">
+      <span class="float-chip" style="top:-14px; right:18px" aria-hidden="true">Python</span>
+      <span class="float-chip" style="bottom:-14px; left:20px" aria-hidden="true">XGBoost</span>
+      <span class="float-chip" style="top:42%; left:-16px" aria-hidden="true">Pandas</span>
       <h2>At a glance</h2>
       <div class="fact"><span>Degree</span><b>B.Tech ECE</b></div>
       <div class="fact"><span>Institute</span><b>CBIT, Proddatur</b></div>
       <div class="fact"><span>Current</span><b>Associate Analyst, Wipro</b></div>
       <div class="fact"><span>Also</span><b>Future Skills Expert, Govt. of AP</b></div>
-      <div class="fact"><span>Open to</span><b>Fresher roles — India &amp; Remote</b></div>
+      <div class="fact"><span>Open to</span><b>Data opportunities — India &amp; Remote</b></div>
     </aside>
   </div>
 </header>
@@ -332,11 +540,11 @@
 
   <section id="about">
     <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">About</h2></div>
-    <p class="about-text">I'm a B.Tech ECE graduate from Chaitanya Bharathi Institute of Technology, Proddatur, aiming for my first Data / AI role, with a focus on Data Engineering. During my Data Science internship at Aivarient, I worked with real datasets in Excel and Python — cleaning data, exploring it, building charts and reports, and training machine learning models. I currently train students in Python, Machine Learning and Generative AI as a Future Skills Expert, mentoring 15–20 students on data science and Python projects. My projects are hands-on: Traffic Sign Classification in Python, a Recommendation System, Car Price Prediction using Pandas, Scikit-learn and XGBoost, and an IoT Accident Prevention &amp; Sleep Detection system using GPS and GSM. I work with Python, Excel, Pandas, NumPy and Scikit-learn, and I'm building in public as I learn — one project, one post, one application at a time. I'm open to fresher Data Analyst, Data Engineer and Data Scientist roles across India and remote.</p>
-    <div class="open-roles" aria-label="Roles I am open to">
-      <span>Data Analyst — Fresher</span>
-      <span>Data Engineer — Fresher</span>
-      <span>Data Scientist — Fresher</span>
+    <p class="about-text">I'm a B.Tech ECE graduate from Chaitanya Bharathi Institute of Technology, Proddatur, now working as an Associate Analyst at Wipro, Hyderabad. My focus is Data Engineering — the part of data work everything else depends on: cleaning, structuring and moving data so analysis and models can trust it. During my Data Science internship at Aivarient, I worked with real datasets in Excel and Python — cleaning data, exploring it, building charts and reports, and training machine learning models. I currently train students in Python, Machine Learning and Generative AI as a Future Skills Expert, mentoring 15–20 students on data science and Python projects. My projects are hands-on: Traffic Sign Classification in Python, a Recommendation System, Car Price Prediction using Pandas, Scikit-learn and XGBoost, and an IoT Accident Prevention &amp; Sleep Detection system using GPS and GSM. I work with Python, Excel, Pandas, NumPy and Scikit-learn, and I'm building in public as I learn — one project, one post, one application at a time. I'm open to data opportunities across India and remote — data projects, collaborations and learning in Data Analysis, Data Engineering and Data Science.</p>
+    <div class="open-roles" aria-label="Data opportunities I am open to">
+      <span>Data Analyst</span>
+      <span>Data Engineer</span>
+      <span>Data Scientist</span>
       <span>Across India</span>
       <span>Remote</span>
     </div>
@@ -351,6 +559,7 @@
       <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Core / Tools</button>
       <button class="filter-btn" type="button" data-filter="also" aria-pressed="false">Also</button>
     </div>
+    <p class="skills-meter"><span id="skillsCount" data-count="28">28</span> skills — tap any chip to shortlist it · <b id="pickedCount">0 picked</b></p>
     <div class="skill-groups">
       <div class="skill-group" data-group="data">
         <h3><span class="dot"></span>Data</h3>
@@ -401,9 +610,9 @@
     </div>
   </section>
 
-  <section id="lab">
-    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">The Data Lab — try my job</h2></div>
-    <p class="sec-lede">This is the first thing I do on any real project: take a messy dataset and make it trustworthy. Here's a small used-car dataset, exactly as it might arrive — duplicates, blanks, typos and all. Work through the four cleaning steps and watch it become analysis-ready.</p>
+  <section id="lab" class="spotlight">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">The Data Lab — try a data job in 4 clicks</h2><span class="spot-badge">▶ Try it — interactive</span></div>
+    <p class="sec-lede">Real data arrives messy — repeated rows, empty cells, and the same brand spelled three different ways. My job is to fix that before anyone can use the data. Below is a small list of used cars, exactly as messy as it arrived. Tap the four steps one by one and watch it become clean and ready to use. No knowledge needed — just tap.</p>
     <div class="panel">
       <div class="panel-top">
         <span class="pt-title">used_cars_raw.csv</span>
@@ -414,35 +623,38 @@
         <div class="lab-stats" aria-live="polite">
           <div class="lab-stat"><b id="statRows">8</b><span>Rows</span></div>
           <div class="lab-stat bad" id="statDupWrap"><b id="statDup">1</b><span>Duplicates</span></div>
-          <div class="lab-stat bad" id="statMissWrap"><b id="statMiss">2</b><span>Missing values</span></div>
+          <div class="lab-stat bad" id="statMissWrap"><b id="statMiss">2</b><span>Empty cells</span></div>
           <div class="lab-stat bad" id="statIssueWrap"><b id="statIssue">5</b><span>Messy cells</span></div>
         </div>
-        <p class="code-line" id="labCode"><span class="cm"># your pandas code will appear here as you clean</span></p>
+        <p class="code-line" id="labCode"><span class="cm"># the code behind each step will appear here as you clean</span></p>
+        <div class="lab-table-wrap">
         <table class="lab-table" aria-label="Used car dataset being cleaned">
           <thead><tr><th>Brand</th><th>Model</th><th>Year</th><th>Price (₹)</th><th>Km driven</th></tr></thead>
           <tbody id="labBody"></tbody>
         </table>
+        </div>
+        <p class="lab-step-label" id="labStepLabel">Step <b>1 of 4</b> — tap the highlighted card below</p>
         <div class="lab-steps" id="labSteps">
           <button class="lab-step" type="button" data-step="0">
             <span class="sn">1</span>
-            <span><b>Remove duplicates</b><small>One car was pasted in twice. Duplicates quietly double-count sales and skew every average.</small></span>
+            <span><b>Remove repeated rows</b><small>One car was pasted in twice. Count it twice and every average comes out wrong.</small></span><span class="tap-hint">Tap to clean →</span>
           </button>
           <button class="lab-step" type="button" data-step="1" disabled>
             <span class="sn">2</span>
-            <span><b>Fill missing values</b><small>Two cells are blank. Instead of deleting good rows, fill them with the median of their column.</small></span>
+            <span><b>Fill the empty cells</b><small>Two boxes are empty. Instead of throwing those cars away, fill them with a typical value from the same column.</small></span><span class="tap-hint">Tap to clean →</span>
           </button>
           <button class="lab-step" type="button" data-step="2" disabled>
             <span class="sn">3</span>
-            <span><b>Standardise the text</b><small>" maruti ", "MARUTI" and "hyundai" are the same brands typed three ways. Trim the spaces and use one consistent case.</small></span>
+            <span><b>Tidy the spellings</b><small>" maruti ", "MARUTI" and "hyundai" are the same car brands typed three different ways. Make them all look the same.</small></span><span class="tap-hint">Tap to clean →</span>
           </button>
           <button class="lab-step" type="button" data-step="3" disabled>
             <span class="sn">4</span>
-            <span><b>Fix types &amp; outliers</b><small>A year written out in words, and a negative odometer reading. Convert types properly and correct the impossible value.</small></span>
+            <span><b>Fix the impossible values</b><small>One year is written in words, and one car shows a negative distance driven — impossible. Fix both so the numbers make sense.</small></span><span class="tap-hint">Tap to clean →</span>
           </button>
         </div>
         <div class="lab-done" id="labDone">
           <h3>Clean — and now it can answer questions</h3>
-          <p>Average asking price by brand, from the cleaned data. This is the payoff of cleaning: four lines of pandas turn a messy export into something a decision can rest on. It's the same workflow behind my Car Price Prediction project.</p>
+          <p>Average asking price by brand, from the cleaned list. This is the point of cleaning: a messy list becomes something you can actually decide on. It's the same work behind my Car Price Prediction project.</p>
           <div class="bars" id="labBars"></div>
         </div>
       </div>
@@ -452,7 +664,8 @@
   <section id="experience">
     <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Experience</h2></div>
     <div class="timeline">
-      <article class="job">
+      <article class="job featured">
+        <span class="now-badge"><i></i>Now</span>
         <div class="when">2026 — Present</div>
         <div>
           <h3>Associate Analyst</h3>
@@ -547,11 +760,19 @@
         </div>
         <span class="kind data">Data Analysis</span>
       </article>
+      <article class="project cta">
+        <div class="idx">→</div>
+        <div>
+          <h3><a href="https://github.com/Sham4u2" target="_blank" rel="noopener">See all the code ↗</a></h3>
+          <p>Browse my GitHub for the code behind these projects.</p>
+        </div>
+        <span class="kind data">GitHub · Sham4u2</span>
+      </article>
     </div>
   </section>
 
-  <section id="demos">
-    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Live demos — don't just read, play</h2></div>
+  <section id="demos" class="spotlight">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Live demos — don't just read, play</h2><span class="spot-badge">▶ Play the demos</span></div>
     <p class="sec-lede">Simplified, in-browser versions of three of my projects, so you can feel how they behave. The real projects use trained Scikit-learn / XGBoost models — these demos use transparent rules that react the same way.</p>
     <div class="demo-tabs" role="group" aria-label="Choose a demo">
       <button class="demo-tab" type="button" data-demo="car" aria-pressed="true">Car Price Predictor<small>Regression · from my internship project</small></button>
@@ -666,7 +887,7 @@
           <button class="chat-chip" type="button">What are your strongest skills?</button>
           <button class="chat-chip" type="button">Tell me about your internship</button>
           <button class="chat-chip" type="button">What projects have you built?</button>
-          <button class="chat-chip" type="button">Are you open to remote roles?</button>
+          <button class="chat-chip" type="button">Are you open to remote opportunities?</button>
           <button class="chat-chip" type="button">Why Data Engineering?</button>
           <button class="chat-chip" type="button">How can I contact you?</button>
         </div>
@@ -681,7 +902,7 @@
   <section id="contact">
     <div class="contact-box">
       <h2>Let's talk about a <span class="serif">data role.</span></h2>
-      <p>I'm open to fresher Data Analyst, Data Engineer and Data Scientist roles across India and remote. The fastest way to reach me is LinkedIn or a call.</p>
+      <p>I'm open to data opportunities across India and remote — data projects, collaborations and learning in Data Analysis, Data Engineering and Data Science. The fastest way to reach me is LinkedIn or a call.</p>
       <div class="contact-grid">
         <div class="contact-item">
           <div><span class="label">LinkedIn</span><span class="value"><a href="https://www.linkedin.com/in/shamiulla4u" target="_blank" rel="noopener">linkedin.com/in/shamiulla4u ↗</a></span></div>
@@ -706,11 +927,12 @@
 <footer>
   <div class="wrap foot-in">
     <span>Shaik Shamiulla · Proddatur, Andhra Pradesh</span>
-    <span>Open to fresher Data Analyst, Data Engineer &amp; Data Scientist roles across India &amp; Remote</span>
+    <span>Open to data opportunities across India &amp; Remote</span>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+<button id="backTop" type="button" aria-label="Back to top">↑</button>
 
 <script>
 (function(){
@@ -721,6 +943,40 @@
     var isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     var current = root.getAttribute('data-theme') || (isDark ? 'dark' : 'light');
     root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ---------- Colour themes ---------- */
+  var ACCENTS = ['green','violet','blue','amber','rose','teal'];
+  var colourBtn = document.getElementById('colourBtn');
+  var colourMenu = document.getElementById('colourMenu');
+  var swatches = colourMenu.querySelectorAll('[data-accent]');
+  function applyAccent(name){
+    if (ACCENTS.indexOf(name) === -1) name = 'green';
+    document.documentElement.setAttribute('data-accent', name);
+    swatches.forEach(function(s){ s.setAttribute('aria-checked', s.getAttribute('data-accent') === name ? 'true' : 'false'); });
+    try { localStorage.setItem('portfolio-accent', name); } catch(e){}
+  }
+  var savedAccent = null;
+  try { savedAccent = localStorage.getItem('portfolio-accent'); } catch(e){}
+  if (savedAccent && ACCENTS.indexOf(savedAccent) !== -1) applyAccent(savedAccent);
+  else document.documentElement.setAttribute('data-accent', 'green');
+  colourBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = colourMenu.classList.toggle('open');
+    colourBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if (!colourMenu.contains(e.target) && e.target !== colourBtn) { colourMenu.classList.remove('open'); colourBtn.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { colourMenu.classList.remove('open'); colourBtn.setAttribute('aria-expanded','false'); }
+  });
+  swatches.forEach(function(s){
+    s.addEventListener('click', function(){
+      applyAccent(s.getAttribute('data-accent'));
+      colourMenu.classList.remove('open');
+      colourBtn.setAttribute('aria-expanded','false');
+    });
   });
 
   /* ---------- Skill filter ---------- */
@@ -876,8 +1132,11 @@
     labSteps.forEach(function(s, i){
       s.classList.toggle('done', i < labStage);
       s.disabled = !(i === labStage);
+      s.classList.toggle('current', i === labStage);
       s.querySelector('.sn').textContent = i < labStage ? '✓' : (i + 1);
     });
+    var labStepLabel = document.getElementById('labStepLabel');
+    if (labStepLabel) labStepLabel.innerHTML = labStage === 4 ? 'All clean — <b>0 issues left</b>' : ('Step <b>' + (labStage + 1) + ' of 4</b> — tap the highlighted card below');
     document.getElementById('labDone').classList.toggle('show', labStage === 4);
     if (labStage === 4) renderLabBars();
   }
@@ -905,7 +1164,7 @@
   });
   document.getElementById('labReset').addEventListener('click', function(){
     labStage = 0;
-    labCode.innerHTML = '<span class="cm"># your pandas code will appear here as you clean</span>';
+    labCode.innerHTML = '<span class="cm"># the code behind each step will appear here as you clean</span>';
     renderLab();
   });
   renderLab();
@@ -1046,12 +1305,12 @@
     { k:['skill','python','tool','excel','pandas','tech stack','know'], a:'My strongest skills are Python and Excel, with Pandas, NumPy and Scikit-learn for data work. My core workflow is Data Cleaning, Exploratory Data Analysis (EDA) and Data Preprocessing, plus Machine Learning with XGBoost — model training and evaluation. I also bring CCNA / networking and teaching from my ECE background.' },
     { k:['intern','aivarient','experience','work'], a:'I\'m a Data Science Intern at Aivarient (2025). There I built two models on real datasets — Liver Disease Prediction (classification) and Car Price Prediction (regression) — covering preprocessing, feature engineering, model tuning, evaluation and visualisations. Try the Car Price demo above — it\'s based on that project.' },
     { k:['project','built','build','portfolio','github'], a:'Six projects: Car Price Prediction (Pandas, Scikit-learn, XGBoost — code on my GitHub), Liver Disease Prediction, Traffic Sign Classification in Python, a Recommendation System, an IoT Accident Prevention & Sleep Detection system using GPS and GSM, and a Water Safety Analysis. Three of them are playable in the Live Demos section.' },
-    { k:['remote','hyderabad','location','relocate','where','city'], a:'I\'m based in Proddatur, Andhra Pradesh, and I\'m open to fresher roles across India and remote — not just one city. If the role is right, I\'ll be there.' },
+    { k:['remote','hyderabad','location','relocate','where','city'], a:'I\'m based in Proddatur, Andhra Pradesh, and I\'m open to data opportunities across India and remote — not just one city. If the opportunity is right, I\'ll be there.' },
     { k:['why','data engineer','data engineering','goal','career','aim'], a:'Data Engineering is where I\'m aiming: I like the part of data work that everything else depends on — cleaning, structuring and moving data so analysis and models can trust it. The Data Lab above is exactly that instinct: messy in, trustworthy out.' },
     { k:['contact','email','phone','reach','call','linkedin','hire'], a:'Fastest is LinkedIn — linkedin.com/in/shamiulla4u — or call me on +91 78010 38785. Email works too: shamiulla388@gmail.com. All three are in the Contact section with copy buttons.' },
     { k:['teach','future skills','mentor','student','school'], a:'As a Future Skills Expert with the Government of Andhra Pradesh, I delivered digital literacy sessions in 3 government schools and received recognition signed by an IAS officer. I currently train students in Python, Machine Learning and Generative AI, mentoring 15–20 students on data science and Python projects.' },
     { k:['education','degree','college','study','b.tech','btech','ece'], a:'I hold a B.Tech in Electronics & Communication Engineering from Chaitanya Bharathi Institute of Technology, Proddatur. That ECE base — signals, systems, CCNA networking — is what I\'m now building my data career on.' },
-    { k:['salary','pay','ctc'], a:'I\'m a fresher focused on finding the right first role and team to learn with — I\'m happy to discuss compensation on a call. You can reach me on +91 78010 38785.' },
+    { k:['salary','pay','ctc'], a:'I\'m currently an Associate Analyst at Wipro, and I\'m happy to discuss compensation on a call. You can reach me on +91 78010 38785.' },
     { k:['hi','hello','hey','namaste'], a:'Hello! Good to meet you. Ask me about my skills, my Aivarient internship, my projects, or how to contact me — or tap one of the questions below.' }
   ];
   var FALLBACK = 'I can answer questions about my skills, my internship at Aivarient, my teaching work, my six projects, my education, or how to contact me. Try one of the suggested questions — or ask about Python, that\'s my favourite topic.';
@@ -1091,6 +1350,153 @@
     ch.addEventListener('click', function(){ ask(ch.textContent); });
   });
 })();
+</script>
+<script>
+
+(function(){
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Hero typewriter (cycles the headline's own phrases) ---------- */
+  var typeTarget = document.getElementById('typeTarget');
+  if (typeTarget && !reduced) {
+    var phrases = ['Python', 'Excel', 'Data Cleaning & EDA', 'Pandas & NumPy', 'Machine Learning', 'XGBoost'];
+    var pi = 0, ci = 0, deleting = false;
+    (function tick(){
+      var phrase = phrases[pi];
+      if (!deleting) {
+        ci++;
+        typeTarget.textContent = phrase.slice(0, ci);
+        if (ci === phrase.length) { deleting = true; setTimeout(tick, 1700); return; }
+        setTimeout(tick, 90);
+      } else {
+        ci--;
+        typeTarget.textContent = phrase.slice(0, ci);
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 350); return; }
+        setTimeout(tick, 45);
+      }
+    })();
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  if ('IntersectionObserver' in window) {
+    var revealEls = document.querySelectorAll('main section, .hero-card, .skill-group, .job, .project, .edu-card, .contact-box');
+    revealEls.forEach(function(el){ el.classList.add('reveal'); });
+    document.querySelectorAll('.skill-groups, .timeline, .projects').forEach(function(grid){
+      Array.prototype.forEach.call(grid.children, function(child, i){ child.style.transitionDelay = (i % 3) * 80 + 'ms'; });
+    });
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          ro.unobserve(e.target);
+          setTimeout(function(){ e.target.style.transitionDelay = '0ms'; }, 850);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ ro.observe(el); });
+  }
+
+  /* ---------- Scroll progress + back to top ---------- */
+  var bar = document.getElementById('scrollbar'), backTop = document.getElementById('backTop');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    backTop.classList.toggle('show', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  backTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- Card tilt (pointer devices only) ---------- */
+  if (window.matchMedia('(pointer: fine)').matches && !reduced) {
+    document.querySelectorAll('.project, .hero-card').forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(800px) rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg) translateY(-4px)';
+      });
+      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Skill pills: tap to shortlist ---------- */
+  var pickedCount = document.getElementById('pickedCount');
+  var picked = 0;
+  document.querySelectorAll('.pill').forEach(function(p){
+    p.setAttribute('role', 'button');
+    p.setAttribute('tabindex', '0');
+    function toggle(){
+      var on = p.classList.toggle('picked');
+      picked += on ? 1 : -1;
+      if (pickedCount) pickedCount.textContent = picked + ' picked';
+    }
+    p.addEventListener('click', toggle);
+    p.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* ---------- Animated skills counter ---------- */
+  var sc = document.getElementById('skillsCount');
+  if (sc && 'IntersectionObserver' in window) {
+    var target = parseInt(sc.getAttribute('data-count'), 10) || 28;
+    var so2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        so2.disconnect();
+        var start = null;
+        (function step(ts){
+          if (!start) start = ts;
+          var p = Math.min(1, (ts - start) / 900);
+          sc.textContent = Math.round(target * p);
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, { threshold: 0.4 });
+    so2.observe(sc);
+  }
+
+  /* ---------- Confetti bursts (lab complete / perfect quiz) ---------- */
+  function burst(container){
+    if (!container || reduced) return;
+    var colors = ['#0c6b5a', '#6c5ce7', '#b96f14', '#35c2a5', '#e8a34a'];
+    for (var i = 0; i < 26; i++) {
+      var c = document.createElement('span');
+      c.className = 'confetti';
+      c.style.left = (Math.random() * 100) + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDelay = (Math.random() * 0.35) + 's';
+      container.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2000); })(c);
+    }
+  }
+  var labDone = document.getElementById('labDone');
+  if (labDone && 'MutationObserver' in window) {
+    var labPanel = labDone.closest('.panel');
+    var mo = new MutationObserver(function(){
+      if (labDone.classList.contains('show')) burst(labPanel);
+    });
+    mo.observe(labDone, { attributes: true, attributeFilter: ['class'] });
+  }
+  var quizFb = document.getElementById('quizFb');
+  var quizBurstDone = false;
+  if (quizFb && 'MutationObserver' in window) {
+    var quizPanel = quizFb.closest('.panel');
+    var qmo = new MutationObserver(function(){
+      if (!quizBurstDone && quizFb.textContent.indexOf('perfect classification') !== -1) {
+        quizBurstDone = true;
+        burst(quizPanel);
+      }
+    });
+    qmo.observe(quizFb, { childList: true, characterData: true, subtree: true });
+    var qr = document.getElementById('quizRestart');
+    if (qr) qr.addEventListener('click', function(){ quizBurstDone = false; });
+  }
+})();
+
 </script>
 </body>
 </html>
